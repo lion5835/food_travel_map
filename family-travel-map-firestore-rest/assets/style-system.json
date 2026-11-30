@@ -1,0 +1,58 @@
+{
+  "_note": "地圖樣式系統單一來源。base=所有組合共用(道路幾何永遠顯示、公車站/商家永遠隱藏);elements=四個獨立圖層開關的 on/off 規則,依 order 順序組成 4 位元組合鍵(如 0111)。改完跑 ./style-deploy.sh 會自動生成/更新 16 種組合的樣式與地圖並重綁。同 id 的規則會在產生時深度合併。",
+  "order": ["roadNames", "cityNames", "stations", "parks"],
+  "base": [
+    { "id": "natural.land", "geometry": { "fillColor": "#FFF8E7" } },
+    { "id": "natural.land.landCover.forest", "geometry": { "fillColor": "#A8DCBB" } },
+    { "id": "natural.land.landCover.sand", "geometry": { "fillColor": "#FFE09B" } },
+    { "id": "natural.water", "geometry": { "fillColor": "#8EC9F5" } },
+    { "id": "infrastructure", "geometry": { "visible": false }, "label": { "visible": false } },
+    { "id": "infrastructure.roadNetwork.road", "geometry": { "visible": true, "fillColor": "#FFFFFF" } },
+    { "id": "infrastructure.roadNetwork.road.local", "geometry": { "fillColor": "#F5ECD7" }, "label": { "visible": false } },
+    { "id": "infrastructure.roadNetwork.road.arterial", "geometry": { "fillColor": "#FFFFFF" } },
+    { "id": "infrastructure.roadNetwork.road.highway", "geometry": { "fillColor": "#FFD335" } },
+    { "id": "pointOfInterest", "label": { "visible": false } },
+    { "id": "pointOfInterest.recreation.park", "geometry": { "fillColor": "#93D6A9" } },
+    { "id": "political", "geometry": { "visible": false } }
+  ],
+  "elements": {
+    "roadNames": {
+      "on":  [ { "id": "infrastructure.roadNetwork.road", "label": { "visible": true, "textFillColor": "#5B554A", "textStrokeColor": "#FFFFFF" } } ],
+      "off": [ { "id": "infrastructure.roadNetwork.road", "label": { "visible": false } } ]
+    },
+    "cityNames": {
+      "on": [
+        { "id": "political", "label": { "visible": true, "textFillColor": "#5B554A", "textStrokeColor": "#FFF8E7" } },
+        { "id": "natural.water", "label": { "visible": true, "textFillColor": "#4A7FA8", "textStrokeColor": "#FFF8E7" } }
+      ],
+      "off": [
+        { "id": "political", "label": { "visible": false } },
+        { "id": "natural.water", "label": { "visible": false } }
+      ]
+    },
+    "stations": {
+      "on": [
+        { "id": "infrastructure.transitStation.railStation", "label": { "visible": true, "textFillColor": "#5B554A", "textStrokeColor": "#FFF8E7" } },
+        { "id": "infrastructure.transitStation.ferryTerminal", "label": { "visible": true, "textFillColor": "#4A7FA8", "textStrokeColor": "#FFF8E7" } },
+        { "id": "pointOfInterest.transit", "label": { "visible": true, "textFillColor": "#5B554A", "textStrokeColor": "#FFF8E7" } }
+      ],
+      "off": [
+        { "id": "infrastructure.transitStation.railStation", "label": { "visible": false } },
+        { "id": "infrastructure.transitStation.ferryTerminal", "label": { "visible": false } },
+        { "id": "pointOfInterest.transit", "label": { "visible": false } }
+      ]
+    },
+    "parks": {
+      "on": [
+        { "id": "pointOfInterest.recreation.park", "label": { "visible": true, "textFillColor": "#2E8B57", "textStrokeColor": "#FFF8E7" } },
+        { "id": "pointOfInterest.recreation.beach", "label": { "visible": true, "textFillColor": "#B8860B", "textStrokeColor": "#FFF8E7" } },
+        { "id": "pointOfInterest.landmark", "label": { "visible": true, "textFillColor": "#5B554A", "textStrokeColor": "#FFF8E7" } }
+      ],
+      "off": [
+        { "id": "pointOfInterest.recreation.park", "label": { "visible": false } },
+        { "id": "pointOfInterest.recreation.beach", "label": { "visible": false } },
+        { "id": "pointOfInterest.landmark", "label": { "visible": false } }
+      ]
+    }
+  }
+}
